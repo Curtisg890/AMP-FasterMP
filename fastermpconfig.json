@@ -1,0 +1,362 @@
+[
+    {
+        "DisplayName": "Server Name",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Server:dns:1",
+        "IncludeInCommandLine": true,
+        "Description": "Name shown to players",
+        "Keywords": "name",
+        "FieldName": "name",
+        "InputType": "text",
+        "ParamFieldName": "name",
+        "SkipIfEmpty": true,
+        "DefaultValue": "FasterMP Server",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Who Can Join",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Server:dns:1",
+        "IncludeInCommandLine": true,
+        "Description": "Type invite in the console for the code to send friends",
+        "Keywords": "who,friends,private,public",
+        "FieldName": "who",
+        "InputType": "enum",
+        "ParamFieldName": "who",
+        "DefaultValue": "friends",
+        "EnumValues": {
+            "home": "People in this home only",
+            "friends": "People with the invite code",
+            "everyone": "Anyone (public server list)"
+        }
+    },
+    {
+        "DisplayName": "Player Limit",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Server:dns:1",
+        "IncludeInCommandLine": true,
+        "Description": "Most players at one time",
+        "Keywords": "players,limit,max",
+        "FieldName": "$MaxUsers",
+        "InputType": "number",
+        "MinValue": "1",
+        "MaxValue": "64",
+        "ParamFieldName": "max-players",
+        "DefaultValue": "32",
+        "Suffix": "players",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Memory Limit",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Server:dns:1",
+        "IncludeInCommandLine": true,
+        "Description": "Most memory the server may use. 0 means no limit. Only works where systemd is available",
+        "Keywords": "memory,ram,limit",
+        "FieldName": "amp-memory",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "256",
+        "ParamFieldName": "amp-memory",
+        "DefaultValue": "6",
+        "Suffix": "GB",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Starting Time",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "World:public:2",
+        "IncludeInCommandLine": true,
+        "Description": "Time of day when the server starts, as HH:MM",
+        "Keywords": "time",
+        "FieldName": "time",
+        "InputType": "text",
+        "ParamFieldName": "time",
+        "DefaultValue": "12:00",
+        "EnumValues": {},
+        "Placeholder": "12:00",
+        "SkipIfEmpty": true
+    },
+    {
+        "DisplayName": "Length of a Day",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "World:public:2",
+        "IncludeInCommandLine": true,
+        "Description": "How long a full day in the game lasts in real time",
+        "Keywords": "minute,ms",
+        "FieldName": "minute-ms",
+        "InputType": "enum",
+        "ParamFieldName": "minute-ms",
+        "DefaultValue": "2000",
+        "EnumValues": {
+            "0": "Time stands still",
+            "1000": "24 minutes",
+            "2000": "48 minutes (default)",
+            "5000": "2 hours",
+            "15000": "6 hours",
+            "60000": "24 hours (real time)"
+        }
+    },
+    {
+        "DisplayName": "Weather",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "World:public:2",
+        "IncludeInCommandLine": true,
+        "Description": "Weather for everyone",
+        "Keywords": "weather",
+        "FieldName": "weather",
+        "InputType": "enum",
+        "ParamFieldName": "weather",
+        "DefaultValue": "cycle",
+        "EnumValues": {
+            "cycle": "Changes by itself (default)",
+            "none": "Each player's own",
+            "sunny": "Sunny",
+            "clear": "Clear",
+            "clouds": "Cloudy",
+            "overcast": "Overcast",
+            "fog": "Fog",
+            "drizzle": "Drizzle",
+            "rain": "Rain",
+            "thunder": "Thunder",
+            "hurricane": "Hurricane"
+        }
+    },
+    {
+        "DisplayName": "Wanted Levels",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Police:local_police:3",
+        "IncludeInCommandLine": true,
+        "Description": "Players can get a wanted level in free roam",
+        "Keywords": "amp,wanted",
+        "FieldName": "amp-wanted",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-wanted",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Highest Wanted Level",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Police:local_police:3",
+        "IncludeInCommandLine": true,
+        "Description": "Only used when wanted levels are on",
+        "Keywords": "max,wanted",
+        "FieldName": "max-wanted",
+        "InputType": "number",
+        "ParamFieldName": "max-wanted",
+        "DefaultValue": "6",
+        "EnumValues": {},
+        "MinValue": "0",
+        "MaxValue": "6",
+        "Suffix": "stars"
+    },
+    {
+        "DisplayName": "Police on the Streets",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Police:local_police:3",
+        "IncludeInCommandLine": true,
+        "Description": "The game's own police cars and officers",
+        "Keywords": "amp,cops",
+        "FieldName": "amp-cops",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-cops",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "People and Traffic",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Streets:traffic:4",
+        "IncludeInCommandLine": true,
+        "Description": "Off: empty streets, whatever the two amounts below say",
+        "Keywords": "amp,ambient",
+        "FieldName": "amp-ambient",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-ambient",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Traffic",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Streets:traffic:4",
+        "IncludeInCommandLine": true,
+        "Description": "Amount of traffic. 100 is the game's normal amount",
+        "Keywords": "amp,traffic",
+        "FieldName": "amp-traffic",
+        "InputType": "number",
+        "ParamFieldName": "amp-traffic",
+        "DefaultValue": "60",
+        "EnumValues": {},
+        "MinValue": "0",
+        "MaxValue": "100",
+        "Suffix": "%"
+    },
+    {
+        "DisplayName": "Pedestrians",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Streets:traffic:4",
+        "IncludeInCommandLine": true,
+        "Description": "Number of people on foot. 100 is the game's normal amount",
+        "Keywords": "amp,people",
+        "FieldName": "amp-people",
+        "InputType": "number",
+        "ParamFieldName": "amp-people",
+        "DefaultValue": "100",
+        "EnumValues": {},
+        "MinValue": "0",
+        "MaxValue": "100",
+        "Suffix": "%"
+    },
+    {
+        "DisplayName": "Name Tags",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Players:group:5",
+        "IncludeInCommandLine": true,
+        "Description": "Names, health and armour over other players' heads",
+        "Keywords": "amp,nameplates",
+        "FieldName": "amp-nameplates",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-nameplates",
+        "DefaultValue": "true",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Pedestrians' Punches Hurt",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Players:group:5",
+        "IncludeInCommandLine": true,
+        "Description": "Punches from the game's own people hurt players",
+        "Keywords": "amp,npc,punches",
+        "FieldName": "amp-npc-punches",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-npc-punches",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Cars Stop When Out of Fuel",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Players:group:5",
+        "IncludeInCommandLine": true,
+        "Description": "The engine stays off until the car has fuel again",
+        "Keywords": "amp,fuel,empty,stops,engine",
+        "FieldName": "amp-fuel-empty-stops-engine",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-fuel-empty-stops-engine",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Share Players' Explosions",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Explosions:whatshot:6",
+        "IncludeInCommandLine": true,
+        "Description": "Others see your grenade and launcher blasts. FasterMP hasn't confirmed they do no damage to them",
+        "Keywords": "amp,explosions",
+        "FieldName": "amp-explosions",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-explosions",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Share Scripts' Explosions",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Explosions:whatshot:6",
+        "IncludeInCommandLine": true,
+        "Description": "Players nearby see explosions made by scripts",
+        "Keywords": "amp,script,explosions",
+        "FieldName": "amp-script-explosions",
+        "InputType": "checkbox",
+        "ParamFieldName": "amp-script-explosions",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "God Mode Detection",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Anti-cheat:security:7",
+        "IncludeInCommandLine": true,
+        "Description": "What happens to players the server thinks can't be hurt. Custom scripts that make players invincible can set it off",
+        "Keywords": "anticheat",
+        "FieldName": "anticheat",
+        "InputType": "enum",
+        "ParamFieldName": "anticheat",
+        "DefaultValue": "off",
+        "EnumValues": {
+            "off": "Off",
+            "log": "Log only",
+            "kick": "Kick"
+        }
+    },
+    {
+        "DisplayName": "Ban After a Kick",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Anti-cheat:security:7",
+        "IncludeInCommandLine": true,
+        "Description": "Also ban players the anti-cheat kicks, such as 30m, 12h or 7d. Empty: kick only",
+        "Keywords": "anticheat,ban",
+        "FieldName": "anticheat-ban",
+        "InputType": "text",
+        "ParamFieldName": "anticheat-ban",
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Placeholder": "12h",
+        "SkipIfEmpty": true
+    },
+    {
+        "DisplayName": "Description",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Server List:list:8",
+        "IncludeInCommandLine": true,
+        "Description": "Shown on the server list",
+        "Keywords": "description",
+        "FieldName": "description",
+        "InputType": "text",
+        "ParamFieldName": "description",
+        "DefaultValue": "",
+        "EnumValues": {},
+        "SkipIfEmpty": true
+    },
+    {
+        "DisplayName": "Tags",
+        "Category": "FasterMP:sports_esports",
+        "Subcategory": "Server List:list:8",
+        "IncludeInCommandLine": true,
+        "Description": "Shown on the server list, separated by commas",
+        "Keywords": "tags",
+        "FieldName": "tags",
+        "InputType": "text",
+        "ParamFieldName": "tags",
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Placeholder": "eu,chill",
+        "SkipIfEmpty": true
+    }
+]

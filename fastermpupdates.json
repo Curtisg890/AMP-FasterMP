@@ -1,0 +1,30 @@
+[
+    {
+        "UpdateStageName": "Download launch.sh",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/Curtisg890/AMP-FasterMP/main/launch.sh",
+        "UpdateSourceArgs": "launch.sh",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "Download update.sh",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/Curtisg890/AMP-FasterMP/main/update.sh",
+        "UpdateSourceArgs": "update.sh",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": true
+    },
+    {
+        "UpdateStageName": "FasterMP Update",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "{{$FullBaseDir}}update.sh",
+        "SkipOnFailure": true
+    }
+]
